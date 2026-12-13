@@ -1,4 +1,4 @@
-name: Deploy LayanLeo to GitHub Pages
+name: Deploy Layan’s Little Universe to GitHub Pages
 
 on:
   push:
