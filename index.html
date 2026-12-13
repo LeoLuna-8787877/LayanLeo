@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f5ff"><meta name="description" content="Layan's Little Universe — a shared little space for wishes, songs, photos and memories.">
-<title>Layan’s Little Universe ♡</title>
+<meta name="theme-color" content="#f8f5ff"><meta name="description" content="Luna's Little Universe — a shared little space for wishes, songs, photos and memories.">
+<title>Luna’s Little Universe ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,11 +40,11 @@ main,.login-wrap{position:relative;z-index:1}.login-wrap{min-height:100svh;displ
 <section class="login-wrap" id="login">
  <div class="login-card">
   <div class="logo-mark">✧</div><div class="eyebrow">A little universe for two</div>
-  <h1>Layan’s Little<br>Universe ♡</h1>
+  <h1>Luna’s Little<br>Universe ♡</h1>
   <p>A quiet little place to keep the things we make, share, and never want to lose.</p>
   <div class="people">
    <button class="person leo" data-person="leo"><span class="avatar">☁️</span><strong>Leo</strong><small>Blue skies</small></button>
-   <button class="person layan" data-person="layan"><span class="avatar">୨୧</span><strong>Layan</strong><small>Pink stars</small></button>
+   <button class="person layan" data-person="layan"><span class="avatar">୨୧</span><strong>Luna</strong><small>Pink stars</small></button>
   </div>
   <div class="code-area"><label for="passcode">Your little key</label><div class="code-row"><input id="passcode" type="password" inputmode="numeric" maxlength="3" placeholder="•••" autocomplete="off"><button class="primary" id="enter">Enter</button></div></div>
   <p class="subtle" id="login-msg">Choose your name, then enter your key.</p>
@@ -52,7 +52,7 @@ main,.login-wrap{position:relative;z-index:1}.login-wrap{min-height:100svh;displ
 </section>
 <main id="app" class="hidden">
  <header class="topbar">
-  <div class="brand"><div class="brand-icon">✧</div><div><b>Layan’s Little Universe ♡</b><small>OUR SHARED CORNER OF THE SKY</small></div></div>
+  <div class="brand"><div class="brand-icon">✧</div><div><b>Luna’s Little Universe ♡</b><small>OUR SHARED CORNER OF THE SKY</small></div></div>
   <div class="top-actions"><span class="sync-pill" id="sync-pill">● Saved on this device</span><span class="user-pill">Here as <strong id="who">Leo</strong></span><button class="tiny" id="logout">Leave</button></div>
  </header>
  <section class="hero">
@@ -70,7 +70,7 @@ main,.login-wrap{position:relative;z-index:1}.login-wrap{min-height:100svh;displ
  <section class="layout">
   <div class="panel"><div class="items" id="items"></div></div>
   <aside class="side">
-   <div class="panel"><h3>Little timeline</h3><select class="filter" id="filter"><option value="all">Everyone</option><option value="leo">Leo’s moments</option><option value="layan">Layan’s moments</option></select><div id="timeline"></div></div>
+   <div class="panel"><h3>Little timeline</h3><select class="filter" id="filter"><option value="all">Everyone</option><option value="leo">Leo’s moments</option><option value="layan">Luna’s moments</option></select><div id="timeline"></div></div>
    <div class="memory-card"><b>Keep this space gentle ✧</b><p>Every wish, song, photo and note can become part of your shared story. Pin the moments you want to find again.</p></div>
   </aside>
  </section>
@@ -94,21 +94,21 @@ function load(){try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{en
 function save(){try{localStorage.setItem(KEY,JSON.stringify(entries));$('#sync-pill').textContent='● Saved on this device'}catch{$('#sync-pill').textContent='Storage is full — try a smaller photo'}}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function date(t){return new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
-function enterApp(){load();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#who').textContent=person==='leo'?'Leo':'Layan';render();showBirthdayIfNeeded()}\nfunction showBirthdayIfNeeded(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit'}).formatToParts(new Date());const day=parts.find(p=>p.type==='day')?.value;const month=parts.find(p=>p.type==='month')?.value;if(person==='layan'&&day==='16'&&month==='12'){const screen=$('#birthday-screen');screen.classList.remove('hidden');window.setTimeout(()=>screen.classList.add('hidden'),5000)}}
+function enterApp(){load();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#who').textContent=person==='leo'?'Leo':'Luna';render();showBirthdayIfNeeded()}\nfunction showBirthdayIfNeeded(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit'}).formatToParts(new Date());const day=parts.find(p=>p.type==='day')?.value;const month=parts.find(p=>p.type==='month')?.value;if(person==='layan'&&day==='16'&&month==='12'){const screen=$('#birthday-screen');screen.classList.remove('hidden');window.setTimeout(()=>screen.classList.add('hidden'),5000)}}
 async function digest(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-document.querySelectorAll('[data-person]').forEach(b=>b.addEventListener('click',()=>{person=b.dataset.person;document.querySelectorAll('.person').forEach(x=>x.style.outline='none');b.style.outline=person==='leo'?'2px solid #8db9e9':'2px solid #e9a9c8';$('#login-msg').textContent='Selected '+(person==='leo'?'Leo':'Layan')+'. Enter your key.';$('#passcode').focus()}));
-$('#enter').addEventListener('click',async()=>{const code=$('#passcode').value;if(!person){$('#login-msg').textContent='Choose Leo or Layan first.';return}if(await digest(code)!==passHashes[person]){$('#login-msg').textContent='That key does not match. Try again.';$('#passcode').value='';return}enterApp()});
+document.querySelectorAll('[data-person]').forEach(b=>b.addEventListener('click',()=>{person=b.dataset.person;document.querySelectorAll('.person').forEach(x=>x.style.outline='none');b.style.outline=person==='leo'?'2px solid #8db9e9':'2px solid #e9a9c8';$('#login-msg').textContent='Selected '+(person==='leo'?'Leo':'Luna')+'. Enter your key.';$('#passcode').focus()}));
+$('#enter').addEventListener('click',async()=>{const code=$('#passcode').value;if(!person){$('#login-msg').textContent='Choose Leo or Luna first.';return}if(await digest(code)!==passHashes[person]){$('#login-msg').textContent='That key does not match. Try again.';$('#passcode').value='';return}enterApp()});
 $('#passcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('#enter').click()});
 $('#logout').addEventListener('click',()=>{person=null;$('#passcode').value='';$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#login-msg').textContent='Choose your name, then enter your key.';document.querySelectorAll('.person').forEach(x=>x.style.outline='none')});
 document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{room=b.dataset.room;document.querySelectorAll('.room').forEach(x=>x.classList.toggle('active',x===b));render()}));
 $('#filter').addEventListener('change',renderTimeline);
 function render(){const info=roomInfo[room];$('#room-title').textContent=info.title;$('#room-desc').textContent=info.desc;renderItems();renderTimeline()}
 function renderItems(){const list=entries.filter(x=>x.type===room).sort((a,b)=>b.created-a.created);const host=$('#items');if(!list.length){host.innerHTML='<div class="empty"><div class="empty-icon">'+roomInfo[room].icon+'</div><strong>Nothing here… yet</strong><span>This little space is waiting for its first memory.<br>Add something whenever you feel like it.</span></div>';return}
-host.innerHTML=list.map(x=>'<article class="item '+(x.pinned?'pinned':'')+'"><div class="item-top"><span class="author"><i class="dot '+x.author+'"></i>'+(x.author==='leo'?'Leo':'Layan')+(x.pinned?' · ✦ Pinned':'')+'</span><time class="time">'+date(x.created)+'</time></div>'+(x.title?'<h3>'+esc(x.title)+'</h3>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+(x.image?'<img class="photo" src="'+x.image+'" alt="Saved memory">':'')+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open song or link ↗</a>':'')+'<div class="item-actions"><button class="tiny" data-pin="'+x.id+'">'+(x.pinned?'Unpin':'Pin memory')+'</button><button class="tiny" data-delete="'+x.id+'">Delete</button></div></article>').join('');
+host.innerHTML=list.map(x=>'<article class="item '+(x.pinned?'pinned':'')+'"><div class="item-top"><span class="author"><i class="dot '+x.author+'"></i>'+(x.author==='leo'?'Leo':'Luna')+(x.pinned?' · ✦ Pinned':'')+'</span><time class="time">'+date(x.created)+'</time></div>'+(x.title?'<h3>'+esc(x.title)+'</h3>':'')+(x.body?'<p>'+esc(x.body)+'</p>':'')+(x.image?'<img class="photo" src="'+x.image+'" alt="Saved memory">':'')+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open song or link ↗</a>':'')+'<div class="item-actions"><button class="tiny" data-pin="'+x.id+'">'+(x.pinned?'Unpin':'Pin memory')+'</button><button class="tiny" data-delete="'+x.id+'">Delete</button></div></article>').join('');
 host.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',()=>{const x=entries.find(y=>y.id===b.dataset.pin);if(x){x.pinned=!x.pinned;save();render()}}));
 host.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Delete this memory from this device?')){entries=entries.filter(x=>x.id!==b.dataset.delete);save();render()}}))
 }
-function renderTimeline(){const filter=$('#filter').value;const list=entries.filter(x=>filter==='all'||x.author===filter).sort((a,b)=>b.created-a.created).slice(0,8);const host=$('#timeline');const icons={wishes:'✧',songs:'♫',photos:'▧',notes:'♡'};host.innerHTML=list.length?list.map(x=>'<div class="timeline-entry"><div class="timeline-icon">'+icons[x.type]+'</div><div><b>'+(x.author==='leo'?'Leo':'Layan')+' added '+roomInfo[x.type].title.toLowerCase()+'</b><small>'+esc(x.title||x.body||'A little memory')+' · '+date(x.created)+'</small></div></div>').join(''):'<div class="empty" style="padding:18px 5px"><span>Your timeline will grow with every little thing you add.</span></div>'}
+function renderTimeline(){const filter=$('#filter').value;const list=entries.filter(x=>filter==='all'||x.author===filter).sort((a,b)=>b.created-a.created).slice(0,8);const host=$('#timeline');const icons={wishes:'✧',songs:'♫',photos:'▧',notes:'♡'};host.innerHTML=list.length?list.map(x=>'<div class="timeline-entry"><div class="timeline-icon">'+icons[x.type]+'</div><div><b>'+(x.author==='leo'?'Leo':'Luna')+' added '+roomInfo[x.type].title.toLowerCase()+'</b><small>'+esc(x.title||x.body||'A little memory')+' · '+date(x.created)+'</small></div></div>').join(''):'<div class="empty" style="padding:18px 5px"><span>Your timeline will grow with every little thing you add.</span></div>'}
 function showModal(){const info=roomInfo[room];$('#modal-title').textContent='Add to '+info.title;let fields='';
 if(room==='wishes')fields='<div class="field"><label>Wish title</label><input name="title" maxlength="90" placeholder="A little dream…"></div><div class="field"><label>Tell us more</label><textarea name="body" maxlength="1200" placeholder="What would you love to do together?"></textarea></div>';
 if(room==='songs')fields='<div class="field"><label>Song name</label><input name="title" required maxlength="100" placeholder="The song title"></div><div class="field"><label>Link (YouTube, etc.)</label><input name="url" type="url" placeholder="https://…"></div><div class="field"><label>Why this song?</label><textarea name="body" maxlength="600" placeholder="A note about this song…"></textarea></div>';
