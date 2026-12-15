@@ -89,7 +89,7 @@ const roomInfo={
 };
 let person=null,room='wishes',entries=[];
 const KEY='layansLittleUniverse.v1';
-const passHashes={leo:'0b35b06a22779418f775a804f36485f7bc978071d1709ad263a68f4f18117b11',layan:'78b4c871b95d95f5e348ae05a194c7c3519520387f9da0d06a5f19ea4df73efb'};
+const passHashes={leo:'78b4c871b95d95f5e348ae05a194c7c3519520387f9da0d06a5f19ea4df73efb',layan:'0b35b06a22779418f775a804f36485f7bc978071d1709ad263a68f4f18117b11'};
 function load(){try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{entries=[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(entries));$('#sync-pill').textContent='● Saved on this device'}catch{$('#sync-pill').textContent='Storage is full — try a smaller photo'}}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
